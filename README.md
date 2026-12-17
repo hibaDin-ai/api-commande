@@ -10,8 +10,8 @@ backend/      API FastAPI (model, services, routes)
 ## Prérequis
 
 - Python 3.13
-- MongoDB accessible sur `localhost:27017` (MongoDB Compass pour consulter les données)
-- Docker, si MongoDB n’est pas installé comme service Windows
+- MongoDB installé comme service Windows, accessible sur `localhost:27017`
+- MongoDB Compass pour consulter les données
 
 Le dépôt contient déjà un environnement virtuel `venv`.
 
@@ -32,16 +32,10 @@ MONGO_DB=api_commande
 
 ## Démarrer MongoDB
 
-Si aucun serveur n’écoute sur le port 27017 :
+Le service Windows `MongoDB` démarre avec l’ordinateur. S’il est arrêté :
 
 ```powershell
-docker start orango-mongo
-```
-
-La première fois, créer le conteneur :
-
-```powershell
-docker run -d --name orango-mongo -p 27017:27017 -v orango-mongo-data:/data/db mongo:7
+Start-Service MongoDB
 ```
 
 Dans Compass, se connecter à `mongodb://localhost:27017`, base `api_commande`. Collections : `clients`, `article`, `commande`, `historique`.
